@@ -1,0 +1,6 @@
+{
+  "name": "AI康享家",
+  "description": "一通电话连万家，AI随访护健康。面向社区卫生服务中心的智能AI公卫外呼与随访归档系统，搭载大模型对话及自适应语音，提供随访自动化与随访台账智能回传。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

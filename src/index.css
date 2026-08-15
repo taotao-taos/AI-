@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=ZCOOL+XiaoWei&display=swap');
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@joysupport/ui/styles.css";
+
+/* Tailwind v4：扫描京小灵组件包内的 utility class */
+@source "../node_modules/@joysupport/ui/dist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-brand: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --color-live: #1e90ff;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* 京小灵：白底、neutral 灰、墨黑主操作；彩色只表示状态 */
+:root {
+  --background: #ffffff;
+  --foreground: #262626;
+  --card: #ffffff;
+  --card-foreground: #262626;
+  --popover: #ffffff;
+  --popover-foreground: #262626;
+  --primary: #262626;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #262626;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e11d48;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a3a3a3;
+  --chart-1: #525252;
+  --chart-2: #1e90ff;
+  --chart-3: #009966;
+  --chart-4: #b45309;
+  --chart-5: #e11d48;
+  --radius: 0.4375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #262626;
+  --sidebar-primary: #262626;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a3a3a3;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #171717;
+  --card-foreground: #f5f5f5;
+  --popover: #171717;
+  --popover-foreground: #f5f5f5;
+  --primary: #f5f5f5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #f5f5f5;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #f5f5f5;
+  --destructive: #fb7185;
+  --border: #404040;
+  --input: #404040;
+  --ring: #737373;
+  --chart-1: #a3a3a3;
+  --chart-2: #1e90ff;
+  --chart-3: #34d399;
+  --chart-4: #fbbf24;
+  --chart-5: #fb7185;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #f5f5f5;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #404040;
+  --sidebar-ring: #737373;
+}
+
+@layer base {
+  html {
+    @apply font-sans antialiased;
+    /* 适老化：基础字号加大，便于基层医护阅读 */
+    font-size: 17px;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply h-dvh overflow-hidden bg-background text-foreground leading-relaxed;
+  }
+  #root {
+    @apply h-dvh;
+  }
+  /* 适老化：提高正文字重对比，辅助阅读 */
+  .senior-readable {
+    letter-spacing: 0.01em;
+    line-height: 1.55;
+  }
+}
+
+@layer utilities {
+  .app-mesh {
+    background: #ffffff;
+  }
+
+  .glass-panel {
+    @apply bg-white ring-1 ring-neutral-200 shadow-none rounded-[13px];
+  }
+
+  @keyframes mesh-drift {
+    0% { background-position: 0% 0%, 100% 0%, 0 0; }
+    100% { background-position: 8% 6%, 92% 4%, 0 0; }
+  }
+
+  @keyframes page-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes soft-breathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes panel-slide-in {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fade-scale-in {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-page-enter {
+    animation: page-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-rise-in {
+    animation: rise-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-soft-breathe {
+    animation: soft-breathe 4.2s ease-in-out infinite;
+  }
+  .animate-panel-in {
+    animation: panel-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-scale-in {
+    animation: fade-scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 错落入场：父级加 .stagger-children，子级自动递延 */
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 45ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 90ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 135ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 225ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 270ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 315ms; }
+  .stagger-children > * {
+    animation: rise-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hover-lift {
+    @apply transition-[transform,box-shadow,background-color] duration-200 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+  }
+  .pressable {
+    @apply transition-transform duration-150 ease-out;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes persona-breathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.015); }
+  }
+  @keyframes persona-call-bob {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+  @keyframes live-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  @keyframes feed-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes typing-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @keyframes orb-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+  @keyframes orb-listen-ring {
+    0% { transform: scale(0.94); opacity: 0.45; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+
+  .animate-persona-breathe { animation: persona-breathe 3.2s ease-in-out infinite; }
+  .animate-persona-call { animation: persona-call-bob 1.4s ease-in-out infinite; }
+  .animate-live-dot { animation: live-dot 1.4s ease-in-out infinite; }
+  .animate-feed-enter { animation: feed-enter 0.35s ease-out both; }
+  .animate-typing-cursor { animation: typing-cursor 0.8s step-end infinite; }
+  .animate-orb-breathe { animation: orb-breathe 2.8s ease-in-out infinite; }
+  .animate-orb-listen-ring { animation: orb-listen-ring 1.6s ease-out infinite; }
+
+  /* 现场侧栏：小康工作中 */
+  @keyframes field-dial-ring {
+    0% { transform: scale(0.92); opacity: 0.55; }
+    100% { transform: scale(1.28); opacity: 0; }
+  }
+  @keyframes field-dial-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  /* 头像「在干活」：轻晃 + 微起伏 */
+  @keyframes field-work-bob {
+    0%, 100% { transform: translateY(0) rotate(-1.8deg) scale(1); }
+    35% { transform: translateY(-2px) rotate(1.2deg) scale(1.03); }
+    70% { transform: translateY(-1px) rotate(-0.8deg) scale(1.015); }
+  }
+  @keyframes field-work-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  @keyframes field-work-glow {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--chart-1) 0%, transparent); }
+    50% { box-shadow: 0 0 14px 1px color-mix(in oklch, var(--chart-1) 28%, transparent); }
+  }
+  @keyframes field-work-bar {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  .animate-field-work-bob {
+    animation: field-work-bob 1.6s ease-in-out infinite;
+  }
+  .animate-field-work-ring {
+    animation: field-work-ring 1.8s ease-out infinite;
+  }
+  .animate-field-work-ring-delay {
+    animation: field-work-ring 1.8s ease-out 0.55s infinite;
+  }
+  .animate-field-work-glow {
+    animation: field-work-glow 1.8s ease-in-out infinite;
+  }
+  .animate-field-work-bar {
+    animation: field-work-bar 0.9s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  /* 手机通话：头像边缘持续扩散波纹 */
+  @keyframes call-ripple {
+    0% {
+      transform: scale(0.88);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.72);
+      opacity: 0;
+    }
+  }
+  .animate-call-ripple {
+    animation: call-ripple 2.6s cubic-bezier(0.22, 0.8, 0.36, 1) infinite;
+  }
+  .animate-call-ripple-fast {
+    animation: call-ripple 1.7s cubic-bezier(0.22, 0.8, 0.36, 1) infinite;
+  }
+
+  /* 通话区：数字员工并行外呼 */
+  @keyframes call-crowd-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes call-crowd-ring {
+    0% { transform: translateX(-50%) scale(0.72); opacity: 0.65; }
+    100% { transform: translateX(-50%) scale(1.55); opacity: 0; }
+  }
+  @keyframes call-crowd-phone {
+    0%, 100% { transform: rotate(18deg) translateY(0); }
+    50% { transform: rotate(22deg) translateY(-1px); }
+  }
+  @keyframes call-crowd-bar {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.4; }
+    50% { transform: scaleY(1); opacity: 0.95; }
+  }
+  @keyframes call-crowd-dash {
+    0% { stroke-dashoffset: 0; opacity: 0.2; }
+    50% { opacity: 0.45; }
+    100% { stroke-dashoffset: -18; opacity: 0.2; }
+  }
+  @keyframes call-crowd-hub {
+    0% { transform: scale(0.7); opacity: 0.5; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes call-crowd-mic {
+    0%, 100% { transform: rotate(28deg) translateY(0); }
+    50% { transform: rotate(34deg) translateY(1px); }
+  }
+  @keyframes call-crowd-glow {
+    0%, 100% {
+      box-shadow:
+        0 0 0 0 color-mix(in oklch, var(--chart-1) 0%, transparent),
+        0 2px 8px -2px rgba(15, 23, 42, 0.25);
+    }
+    50% {
+      box-shadow:
+        0 0 12px 1px color-mix(in oklch, var(--chart-1) 32%, transparent),
+        0 2px 8px -2px rgba(15, 23, 42, 0.25);
+    }
+  }
+  @keyframes call-lane-fill {
+    0%, 100% { opacity: 0.55; filter: brightness(0.95); }
+    50% { opacity: 1; filter: brightness(1.08); }
+  }
+  @keyframes call-radar-sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes call-radar-blink {
+    0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+    45%, 55% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  }
+  @keyframes call-radar-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.18); opacity: 0; }
+  }
+  .animate-call-crowd-bob {
+    animation: call-crowd-bob 1.8s ease-in-out infinite;
+  }
+  .animate-call-crowd-ring {
+    animation: call-crowd-ring 2s ease-out infinite;
+  }
+  .animate-call-crowd-phone {
+    animation: call-crowd-phone 1.5s ease-in-out infinite;
+  }
+  .animate-call-crowd-bar {
+    animation: call-crowd-bar 0.85s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  .animate-call-crowd-dash {
+    animation: call-crowd-dash 3.2s linear infinite;
+  }
+  .animate-call-crowd-hub {
+    animation: call-crowd-hub 2.4s ease-out infinite;
+  }
+  .animate-call-crowd-mic {
+    animation: call-crowd-mic 1.4s ease-in-out infinite;
+  }
+  .animate-call-crowd-glow {
+    animation: call-crowd-glow 1.8s ease-in-out infinite;
+  }
+  .animate-call-lane-fill {
+    animation: call-lane-fill 1.8s ease-in-out infinite;
+  }
+  .animate-call-radar-sweep {
+    animation: call-radar-sweep 4.8s linear infinite;
+    transform-origin: 50px 52px;
+  }
+  .animate-call-radar-blink {
+    animation: call-radar-blink 1.6s ease-in-out infinite;
+  }
+  .animate-call-radar-pulse {
+    animation: call-radar-pulse 2s ease-out infinite;
+  }
+
+  @keyframes field-wave-bar {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  @keyframes hud-ring-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(1.02); }
+  }
+  @keyframes hud-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    15% { opacity: 0.4; }
+    100% { transform: translateY(400%); opacity: 0; }
+  }
+
+  .profile-hud-panel {
+    background: linear-gradient(135deg, var(--card) 0%, color-mix(in oklch, var(--chart-1) 4%, var(--card)) 100%);
+    position: relative;
+  }
+  .profile-hud-grid {
+    background-image:
+      linear-gradient(color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  }
+  .profile-hud-scanline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--foreground) 5%, transparent), transparent);
+    animation: hud-scan 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .animate-hud-ring-pulse { animation: hud-ring-pulse 2.8s ease-in-out infinite; }
+
+  @keyframes voice-sine-flow {
+    from { transform: translateX(0); }
+    to { transform: translateX(-8px); }
+  }
+  @keyframes voice-sine-bob {
+    0%, 100% { transform: translateY(0.4px); }
+    50% { transform: translateY(-0.4px); }
+  }
+  .animate-voice-sine-flow {
+    animation: voice-sine-flow 1.15s linear infinite;
+  }
+  .animate-voice-sine-bob {
+    animation: voice-sine-bob 1.6s ease-in-out infinite;
+  }
+
+  @keyframes voice-wave {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  .animate-voice-wave {
+    animation: voice-wave 1.05s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  @keyframes voice-orb-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  /* 不规则流体形变：幅度大，但由外层圆形 overflow 裁切在球内 */
+  @keyframes voice-orb-morph-a {
+    0% {
+      border-radius: 42% 58% 52% 48% / 48% 42% 58% 52%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.05);
+    }
+    18% {
+      border-radius: 68% 32% 58% 42% / 36% 64% 40% 60%;
+      transform: translate(-54%, -46%) rotate(28deg) scale(1.28);
+    }
+    36% {
+      border-radius: 38% 62% 34% 66% / 62% 38% 66% 34%;
+      transform: translate(-46%, -56%) rotate(-18deg) scale(0.82);
+    }
+    54% {
+      border-radius: 58% 42% 68% 32% / 44% 56% 38% 62%;
+      transform: translate(-58%, -50%) rotate(42deg) scale(1.32);
+    }
+    72% {
+      border-radius: 48% 52% 40% 60% / 58% 42% 55% 45%;
+      transform: translate(-48%, -44%) rotate(-32deg) scale(0.88);
+    }
+    100% {
+      border-radius: 42% 58% 52% 48% / 48% 42% 58% 52%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.05);
+    }
+  }
+  @keyframes voice-orb-morph-b {
+    0% {
+      border-radius: 55% 45% 48% 52% / 42% 55% 45% 58%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.1);
+    }
+    25% {
+      border-radius: 35% 65% 60% 40% / 60% 40% 55% 45%;
+      transform: translate(-42%, -52%) rotate(-40deg) scale(1.35);
+    }
+    50% {
+      border-radius: 62% 38% 45% 55% / 38% 62% 48% 52%;
+      transform: translate(-56%, -42%) rotate(55deg) scale(0.78);
+    }
+    75% {
+      border-radius: 48% 52% 65% 35% / 55% 45% 40% 60%;
+      transform: translate(-50%, -58%) rotate(-22deg) scale(1.25);
+    }
+    100% {
+      border-radius: 55% 45% 48% 52% / 42% 55% 45% 58%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.1);
+    }
+  }
+  @keyframes voice-orb-morph-c {
+    0%, 100% {
+      border-radius: 50% 50% 45% 55% / 55% 45% 50% 50%;
+      transform: translate(-50%, -50%) scale(0.95) rotate(0deg);
+    }
+    33% {
+      border-radius: 70% 30% 55% 45% / 40% 60% 35% 65%;
+      transform: translate(-60%, -48%) scale(1.4) rotate(60deg);
+    }
+    66% {
+      border-radius: 40% 60% 30% 70% / 65% 35% 60% 40%;
+      transform: translate(-40%, -55%) scale(0.75) rotate(-50deg);
+    }
+  }
+  @keyframes voice-orb-inner-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    40% { opacity: 0.9; transform: scale(1.08); }
+    70% { opacity: 0.65; transform: scale(0.98); }
+  }
+  .animate-voice-orb-spin {
+    animation: voice-orb-spin 14s linear infinite;
+  }
+  .animate-voice-orb-morph-a {
+    animation: voice-orb-morph-a 3.2s ease-in-out infinite;
+  }
+  .animate-voice-orb-morph-b {
+    animation: voice-orb-morph-b 2.6s ease-in-out infinite;
+  }
+  .animate-voice-orb-morph-c {
+    animation: voice-orb-morph-c 2.1s ease-in-out infinite;
+  }
+  .animate-voice-orb-morph-a-idle {
+    animation: voice-orb-morph-a 5.5s ease-in-out infinite;
+  }
+  .animate-voice-orb-morph-b-idle {
+    animation: voice-orb-morph-b 4.8s ease-in-out infinite;
+  }
+  .animate-voice-orb-inner-pulse {
+    animation: voice-orb-inner-pulse 2.4s ease-in-out infinite;
+  }
+  /* 兼容旧类名 */
+  .animate-voice-orb-blob {
+    animation: voice-orb-morph-a 4.5s ease-in-out infinite;
+  }
+  .animate-voice-orb-blob-fast {
+    animation: voice-orb-morph-a 2.4s ease-in-out infinite;
+  }
+  .animate-voice-orb-glow {
+    animation: voice-orb-inner-pulse 2.8s ease-in-out infinite;
+  }
+
+  /* 输入框流动渐变描边 */
+  @property --composer-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes composer-border-flow {
+    to { --composer-angle: 360deg; }
+  }
+  .composer-flow-border {
+    position: relative;
+    border-radius: 0.75rem;
+    padding: 1.5px;
+    /* 浅底 + 清晰彩段，流动时能看出描边 */
+    background: conic-gradient(
+      from var(--composer-angle),
+      #e2e8f0 0deg,
+      #e2e8f0 120deg,
+      #bae6fd 155deg,
+      #7dd3fc 185deg,
+      #93c5fd 210deg,
+      #a5b4fc 235deg,
+      #c4b5fd 255deg,
+      #93c5fd 275deg,
+      #bae6fd 300deg,
+      #e2e8f0 330deg,
+      #e2e8f0 360deg
+    );
+    animation: composer-border-flow 6s linear infinite;
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--border) 35%, transparent),
+      0 6px 20px -12px color-mix(in oklch, var(--foreground) 10%, transparent);
+  }
+  .composer-flow-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--composer-angle),
+      transparent 0deg,
+      transparent 140deg,
+      rgba(125, 211, 252, 0.55) 185deg,
+      rgba(147, 197, 253, 0.5) 215deg,
+      rgba(165, 180, 252, 0.45) 240deg,
+      rgba(196, 181, 253, 0.4) 265deg,
+      transparent 310deg,
+      transparent 360deg
+    );
+    filter: blur(10px);
+    opacity: 0.75;
+    z-index: -1;
+    animation: composer-border-flow 6s linear infinite;
+    pointer-events: none;
+  }
+  .composer-flow-border > * {
+    border-radius: calc(0.75rem - 1.5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-mesh,
+    .animate-page-enter,
+    .animate-rise-in,
+    .animate-soft-breathe,
+    .animate-panel-in,
+    .animate-fade-scale-in,
+    .animate-persona-breathe,
+    .animate-persona-call,
+    .animate-field-work-bob,
+    .animate-field-work-ring,
+    .animate-field-work-ring-delay,
+    .animate-field-work-glow,
+    .animate-field-work-bar,
+    .animate-call-ripple,
+    .animate-call-ripple-fast,
+    .animate-call-crowd-bob,
+    .animate-call-crowd-ring,
+    .animate-call-crowd-phone,
+    .animate-call-crowd-bar,
+    .animate-call-crowd-dash,
+    .animate-call-crowd-hub,
+    .animate-call-crowd-mic,
+    .animate-call-crowd-glow,
+    .animate-call-lane-fill,
+    .animate-call-radar-sweep,
+    .animate-call-radar-blink,
+    .animate-call-radar-pulse,
+    .animate-live-dot,
+    .animate-feed-enter,
+    .animate-orb-breathe,
+    .animate-orb-listen-ring,
+    .animate-hud-ring-pulse,
+    .animate-voice-wave,
+    .animate-voice-sine-flow,
+    .animate-voice-sine-bob,
+    .animate-voice-orb-spin,
+    .animate-voice-orb-blob,
+    .animate-voice-orb-blob-fast,
+    .animate-voice-orb-glow,
+    .animate-voice-orb-morph-a,
+    .animate-voice-orb-morph-b,
+    .animate-voice-orb-morph-c,
+    .animate-voice-orb-morph-a-idle,
+    .animate-voice-orb-morph-b-idle,
+    .animate-voice-orb-inner-pulse,
+    .composer-flow-border,
+    .composer-flow-border::before,
+    .stagger-children > *,
+    .profile-hud-scanline::after {
+      animation: none !important;
+    }
+    .composer-flow-border {
+      background: conic-gradient(
+        from 200deg,
+        #e2e8f0 0deg,
+        #e2e8f0 140deg,
+        #7dd3fc 190deg,
+        #93c5fd 230deg,
+        #a5b4fc 270deg,
+        #e2e8f0 320deg,
+        #e2e8f0 360deg
+      );
+    }
+    .hover-lift:hover,
+    .pressable:active {
+      transform: none !important;
+    }
+  }
+}
